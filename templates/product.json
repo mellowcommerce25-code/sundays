@@ -3,9 +3,32 @@
     "main": {
       "type": "main-product",
       "settings": {}
+    },
+    "features-bar": {
+      "type": "features-bar",
+      "settings": {}
+    },
+    "related-products": {
+      "type": "related-products",
+      "settings": {
+        "heading": "You May Also Like",
+        "products_to_show": 4
+      }
+    },
+    "technology": {
+      "type": "technology",
+      "settings": {}
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {}
     }
   },
   "order": [
-    "main"
+    "main",
+    "features-bar",
+    "related-products",
+    "technology",
+    "newsletter"
   ]
 }
