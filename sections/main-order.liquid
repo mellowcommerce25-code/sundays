@@ -1,0 +1,31 @@
+<section class="customer-page">
+  <div class="container" style="max-width:800px;margin:4rem auto;padding:0 1rem;">
+    <h1 class="page-title">Order {{ order.name }}</h1>
+    <p>Placed on {{ order.created_at | date: '%B %d, %Y' }}</p>
+    <table style="width:100%;border-collapse:collapse;margin:2rem 0;">
+      <thead><tr style="border-bottom:2px solid #e5e0f0;">
+        <th style="text-align:left;padding:.5rem;">Product</th>
+        <th style="text-align:center;padding:.5rem;">Qty</th>
+        <th style="text-align:right;padding:.5rem;">Price</th>
+      </tr></thead>
+      <tbody>
+        {% for line_item in order.line_items %}
+        <tr style="border-bottom:1px solid #ede8f5;">
+          <td style="padding:.75rem .5rem;">{{ line_item.title }}</td>
+          <td style="padding:.75rem .5rem;text-align:center;">{{ line_item.quantity }}</td>
+          <td style="padding:.75rem .5rem;text-align:right;">{{ line_item.final_line_price | money }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <p style="text-align:right;font-weight:600;">Total: {{ order.total_price | money }}</p>
+    <a href="{{ routes.account_url }}" class="btn btn--outline" style="margin-top:1rem;">Back to Account</a>
+  </div>
+</section>
+{% schema %}
+{ "name": "Order Page",
+  "tag": "section",
+  "enabled_on": {
+    "templates": ["customers/order"]
+  }, "settings": [] }
+{% endschema %}

@@ -1,0 +1,31 @@
+<section class="stats-bar">
+  <div class="container">
+    <div class="stats-grid">
+      {% for i in (1..3) %}
+        {% assign val_key   = 'stat_' | append: i | append: '_value' %}
+        {% assign label_key = 'stat_' | append: i | append: '_label' %}
+        {% if section.settings[val_key] != blank %}
+          <div class="stat-item">
+            <p class="stat-value" data-target="{{ section.settings[val_key] }}">{{ section.settings[val_key] }}</p>
+            <p class="stat-label">{{ section.settings[label_key] }}</p>
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Stats Bar",
+  "settings": [
+    { "type": "text", "id": "stat_1_value", "label": "Stat 1 value", "default": "98%" },
+    { "type": "text", "id": "stat_1_label", "label": "Stat 1 label", "default": "Would recommend" },
+    { "type": "text", "id": "stat_2_value", "label": "Stat 2 value", "default": "50k+" },
+    { "type": "text", "id": "stat_2_label", "label": "Stat 2 label", "default": "Happy mamas" },
+    { "type": "text", "id": "stat_3_value", "label": "Stat 3 value", "default": "4.9" },
+    { "type": "text", "id": "stat_3_label", "label": "Stat 3 label", "default": "Star rating" }
+  ],
+  "presets": [{ "name": "Stats Bar" }]
+}
+{% endschema %}

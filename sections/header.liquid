@@ -1,0 +1,45 @@
+<header class="site-header" id="SiteHeader" role="banner">
+  <div class="header-inner">
+
+    <button class="nav-toggle" id="NavToggle" aria-expanded="false" aria-controls="MobileMenu" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="nav-desktop" aria-label="Main navigation">
+      <a href="{{ routes.root_url }}" class="nav-link{% if request.page_type == 'index' %} is-active{% endif %}">Home</a>
+      <a href="{{ routes.collections_url }}/all" class="nav-link{% if request.page_type == 'collection' %} is-active{% endif %}">Shop</a>
+    </nav>
+
+    <a href="{{ routes.root_url }}" class="site-logo" aria-label="{{ shop.name }}">
+      {% if section.settings.logo != blank %}
+        <img src="{{ section.settings.logo | image_url: width: 240 }}" alt="{{ shop.name }}" width="{{ section.settings.logo_width }}" height="40" loading="eager" fetchpriority="high">
+      {% else %}
+        <span class="logo-wordmark">{{ shop.name }}</span>
+      {% endif %}
+    </a>
+
+    <div class="header-actions">
+      <button class="cart-toggle" id="CartToggle" aria-label="Open cart ({{ cart.item_count }} items)" aria-expanded="false" aria-controls="CartDrawer">
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span class="cart-badge" id="CartBadge" {% if cart.item_count == 0 %}hidden{% endif %}>{{ cart.item_count }}</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-menu" id="MobileMenu" aria-hidden="true">
+    <nav class="mobile-nav" aria-label="Mobile navigation">
+      <a href="{{ routes.root_url }}" class="mobile-nav-link">Home</a>
+      <a href="{{ routes.collections_url }}/all" class="mobile-nav-link">Shop</a>
+    </nav>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    { "type": "image_picker", "id": "logo", "label": "Logo" },
+    { "type": "range", "id": "logo_width", "min": 60, "max": 220, "step": 10, "default": 120, "unit": "px", "label": "Logo width" }
+  ]
+}
+{% endschema %}

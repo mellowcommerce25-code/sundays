@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9fc">
+  <title>
+    {{ page_title }}
+    {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif %}
+    {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless %}
+  </title>
+  {% if page_description %}<meta name="description" content="{{ page_description | escape }}">{% endif %}
+  <link rel="canonical" href="{{ canonical_url }}">
+  {% if settings.favicon %}<link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32 }}">{% endif %}
+
+  <!-- Preconnect -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <!-- Fonts: DM Sans + Inter -->
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400;1,9..40,500&family=Inter:wght@300;400;500;600&display=swap">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400;1,9..40,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400;1,9..40,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"></noscript>
+
+  <!-- Critical inline CSS (prevents FOUC) -->
+  <style>*,*::before,*::after{box-sizing:border-box}body{margin:0;background:#faf9fc;color:#1a1025;font-family:'Inter',sans-serif;-webkit-font-smoothing:antialiased}.site-header{position:fixed;top:0;left:0;right:0;z-index:100;background:#fff;border-bottom:1px solid #ede8f5;height:64px}</style>
+
+  {{ 'theme.css' | asset_url | stylesheet_tag }}
+
+  {{ content_for_header }}
+</head>
+<body class="template-{{ template.name }}{% if customer %} customer-logged-in{% endif %}">
+
+<a class="skip-link" href="#MainContent">Skip to content</a>
+
+{% section 'announcement-bar' %}
+{% section 'header' %}
+{% section 'cart-drawer' %}
+
+<main id="MainContent" role="main" tabindex="-1">
+  {{ content_for_layout }}
+</main>
+
+{% section 'footer' %}
+
+<!-- Shopify routes for AJAX cart -->
+<script>
+  window.routes = {
+    cart_add_url: '{{ routes.cart_add_url }}',
+    cart_change_url: '{{ routes.cart_change_url }}',
+    cart_update_url: '{{ routes.cart_update_url }}',
+    cart_url: '{{ routes.cart_url }}',
+    root_url: '{{ routes.root_url }}'
+  };
+  window.variantStrings = {
+    addToCart: '{{ "products.product.add_to_cart" | t | default: "Add to Bag" }}',
+    soldOut: '{{ "products.product.sold_out" | t | default: "Sold Out" }}',
+    unavailable: '{{ "products.product.unavailable" | t | default: "Unavailable" }}'
+  };
+</script>
+
+<script src="{{ 'theme.js' | asset_url }}" defer></script>
+
+</body>
+</html>

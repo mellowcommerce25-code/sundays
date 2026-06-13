@@ -1,0 +1,26 @@
+<section class="collections-page">
+  <div class="container" style="max-width:1200px;margin:4rem auto;padding:0 1rem;">
+    <h1 class="page-title">All Collections</h1>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:2rem;margin-top:2rem;">
+      {% for collection in collections %}
+        <a href="{{ collection.url }}" style="display:block;border:1px solid #ede8f5;border-radius:12px;overflow:hidden;text-decoration:none;color:inherit;">
+          {% if collection.image %}
+            <img src="{{ collection.image | image_url: width: 600 }}" alt="{{ collection.image.alt | default: collection.title | escape }}" loading="lazy" style="width:100%;aspect-ratio:4/3;object-fit:cover;" width="800" height="600">
+          {% else %}
+            {{ 'collection-1' | placeholder_svg_tag: 'collection-placeholder' }}
+          {% endif %}
+          <div style="padding:1rem;">
+            <h2 style="font-size:1rem;font-weight:600;margin:0;">{{ collection.title }}</h2>
+          </div>
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% schema %}
+{ "name": "Collections List",
+  "tag": "section",
+  "enabled_on": {
+    "templates": ["list-collections"]
+  }, "settings": [] }
+{% endschema %}

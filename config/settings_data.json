@@ -1,0 +1,10 @@
+{
+  "current": {
+    "color_primary": "#7c3aed",
+    "color_bg": "#faf9fc",
+    "color_text": "#1a1025",
+    "heading_font": "'DM Sans', sans-serif",
+    "cart_type": "drawer"
+  },
+  "presets": {}
+}

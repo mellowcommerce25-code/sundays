@@ -1,0 +1,21 @@
+<section class="customer-page">
+  <div class="container" style="max-width:600px;margin:4rem auto;padding:0 1rem;">
+    <h1 class="page-title">Addresses</h1>
+    {% for address in customer.addresses %}
+      <div style="border:1px solid #ede8f5;border-radius:12px;padding:1.25rem;margin-bottom:1rem;">
+        {{ address | format_address }}
+        {% if address == customer.default_address %}<span style="font-size:.75rem;color:#7c3aed;font-weight:600;"> — Default</span>{% endif %}
+      </div>
+    {% else %}
+      <p>No addresses saved.</p>
+    {% endfor %}
+    <a href="{{ routes.account_url }}" class="btn btn--outline" style="margin-top:1rem;">Back to Account</a>
+  </div>
+</section>
+{% schema %}
+{ "name": "Addresses Page",
+  "tag": "section",
+  "enabled_on": {
+    "templates": ["customers/addresses"]
+  }, "settings": [] }
+{% endschema %}

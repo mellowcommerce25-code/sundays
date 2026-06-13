@@ -1,0 +1,81 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "badge_text": "Designed for Expecting Mothers",
+        "heading_line1": "Comfort for",
+        "heading_line2": "Every Step",
+        "subtext": "Your feet change during pregnancy. Lövly Cloud Slippers provide the extra cushioning and support you need — from swollen mornings to restless nights.",
+        "cta_text": "Shop Now",
+        "rating_text": "4.9/5",
+        "shipping_text": "Free Shipping"
+      }
+    },
+    "features": {
+      "type": "features-bar",
+      "settings": {
+        "feature_1_icon": "cloud",
+        "feature_1_title": "CloudFoam™ Cushioning",
+        "feature_1_desc": "Dual-density EVA that never flattens",
+        "feature_2_icon": "shield",
+        "feature_2_title": "Pregnancy-Safe Materials",
+        "feature_2_desc": "Non-toxic, dermatologist tested",
+        "feature_3_icon": "heart",
+        "feature_3_title": "Swelling Support",
+        "feature_3_desc": "Wide-fit design for swollen feet",
+        "feature_4_icon": "truck",
+        "feature_4_title": "Free Shipping",
+        "feature_4_desc": "On all orders, always"
+      }
+    },
+    "lifestyle": {
+      "type": "lifestyle-split",
+      "settings": {
+        "image_position": "right",
+        "eyebrow": "Why Mamas Love Us",
+        "heading": "Your Feet Deserve a Break",
+        "body": "Pregnancy changes your body — including your feet. Lövly Cloud Slippers are engineered to support the extra weight, reduce swelling, and keep you comfortable all day long.",
+        "cta_text": "Shop Now",
+        "padding_top": 60,
+        "padding_bottom": 60
+      }
+    },
+    "stats": {
+      "type": "stats-bar",
+      "settings": {
+        "stat_1_value": "98%",
+        "stat_1_label": "Would recommend",
+        "stat_2_value": "50k+",
+        "stat_2_label": "Happy mamas",
+        "stat_3_value": "4.9",
+        "stat_3_label": "Star rating"
+      }
+    },
+    "technology": {
+      "type": "technology",
+      "settings": {
+        "badge_text": "CloudFoam™",
+        "eyebrow": "Our Technology",
+        "heading": "Engineered for Pregnancy Comfort",
+        "body": "CloudFoam™ uses dual-density EVA that conforms to your foot's changing shape throughout pregnancy. The open-cell structure provides responsive cushioning that never flattens — even with the extra weight.",
+        "tech_stat_1_value": "2\"",
+        "tech_stat_1_label": "Sole Height",
+        "tech_stat_2_value": "98%",
+        "tech_stat_2_label": "Bounce Back",
+        "tech_stat_3_value": "4oz",
+        "tech_stat_3_label": "Per Slipper"
+      }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "heading": "Join the Lövly Community",
+        "subtext": "Tips for pregnancy comfort, exclusive offers, and early access to new products.",
+        "placeholder": "Your email",
+        "btn_text": "Join"
+      }
+    }
+  },
+  "order": ["hero", "features", "lifestyle", "stats", "technology", "newsletter"]
+}

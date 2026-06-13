@@ -1,0 +1,48 @@
+<section class="lifestyle-split" style="padding-top:{{ section.settings.padding_top }}px;padding-bottom:{{ section.settings.padding_bottom }}px">
+  <div class="container">
+    <div class="lifestyle-grid{% if section.settings.image_position == 'right' %} lifestyle-grid--reversed{% endif %}">
+      <div class="lifestyle-text">
+        {% if section.settings.eyebrow != blank %}
+          <span class="eyebrow">{{ section.settings.eyebrow }}</span>
+        {% endif %}
+        <h2 class="section-heading">{{ section.settings.heading }}</h2>
+        <p class="section-body">{{ section.settings.body }}</p>
+        {% if section.settings.cta_text != blank %}
+          <a href="{{ section.settings.cta_url | default: routes.collections_url | append: '/all' }}" class="btn btn--primary">{{ section.settings.cta_text }}</a>
+        {% endif %}
+      </div>
+      <div class="lifestyle-image-wrap">
+        {% if section.settings.image != blank %}
+          <img
+            src="{{ section.settings.image | image_url: width: 900 }}"
+            srcset="{{ section.settings.image | image_url: width: 600 }} 600w, {{ section.settings.image | image_url: width: 900 }} 900w"
+            sizes="(min-width: 1024px) 50vw, 100vw"
+            alt="{{ section.settings.image.alt | default: section.settings.heading | escape }}"
+            class="lifestyle-image"
+            loading="lazy"
+            decoding="async" width="800" height="600">
+        {% else %}
+          <div class="lifestyle-image-placeholder"></div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Lifestyle Split",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "select", "id": "image_position", "label": "Image position", "options": [{"value":"left","label":"Left"},{"value":"right","label":"Right"}], "default": "right" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow label", "default": "Why Mamas Love Us" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Your Feet Deserve a Break" },
+    { "type": "textarea", "id": "body", "label": "Body text", "default": "Pregnancy changes your body — including your feet. Lövly Cloud Slippers are engineered to support the extra weight, reduce swelling, and keep you comfortable all day long." },
+    { "type": "text", "id": "cta_text", "label": "Button text", "default": "Shop Now" },
+    { "type": "url", "id": "cta_url", "label": "Button URL" },
+    { "type": "range", "id": "padding_top", "min": 20, "max": 120, "step": 4, "default": 60, "unit": "px", "label": "Padding top" },
+    { "type": "range", "id": "padding_bottom", "min": 20, "max": 120, "step": 4, "default": 60, "unit": "px", "label": "Padding bottom" }
+  ],
+  "presets": [{ "name": "Lifestyle Split" }]
+}
+{% endschema %}

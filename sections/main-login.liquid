@@ -1,0 +1,25 @@
+<section class="customer-page">
+  <div class="container" style="max-width:480px;margin:4rem auto;padding:0 1rem;">
+    <h1 class="page-title">Sign In</h1>
+    {% form 'customer_login', id: 'CustomerLoginForm' %}
+      {{ form.errors | default_errors }}
+      <div class="field">
+        <label for="CustomerEmail">Email</label>
+        <input type="email" name="customer[email]" id="CustomerEmail" autocomplete="email" autocorrect="off" autocapitalize="off" required>
+      </div>
+      <div class="field">
+        <label for="CustomerPassword">Password</label>
+        <input type="password" name="customer[password]" id="CustomerPassword" autocomplete="current-password" required>
+      </div>
+      <button type="submit" class="btn btn--primary btn--full" style="margin-top:1rem;">Sign In</button>
+    {% endform %}
+    <p style="margin-top:1rem;text-align:center;"><a href="{{ routes.account_register_url }}">Create account</a></p>
+  </div>
+</section>
+{% schema %}
+{ "name": "Login Page",
+  "tag": "section",
+  "enabled_on": {
+    "templates": ["customers/login"]
+  }, "settings": [] }
+{% endschema %}

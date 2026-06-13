@@ -1,0 +1,38 @@
+<section class="customer-page">
+  <div class="container" style="max-width:800px;margin:4rem auto;padding:0 1rem;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:2rem;">
+      <h1 class="page-title" style="margin:0;">My Account</h1>
+      <a href="{{ routes.account_logout_url }}" class="btn btn--outline">Sign Out</a>
+    </div>
+    <h2 style="font-size:1.125rem;font-weight:600;margin-bottom:1rem;">Order History</h2>
+    {% if customer.orders.size == 0 %}
+      <p>You haven't placed any orders yet. <a href="{{ routes.collections_url }}/all">Start shopping</a></p>
+    {% else %}
+      <table style="width:100%;border-collapse:collapse;">
+        <thead><tr style="border-bottom:2px solid #e5e0f0;">
+          <th style="text-align:left;padding:.5rem;">Order</th>
+          <th style="text-align:left;padding:.5rem;">Date</th>
+          <th style="text-align:left;padding:.5rem;">Status</th>
+          <th style="text-align:right;padding:.5rem;">Total</th>
+        </tr></thead>
+        <tbody>
+          {% for order in customer.orders %}
+          <tr style="border-bottom:1px solid #ede8f5;">
+            <td style="padding:.75rem .5rem;"><a href="{{ order.customer_url }}">{{ order.name }}</a></td>
+            <td style="padding:.75rem .5rem;">{{ order.created_at | date: '%b %d, %Y' }}</td>
+            <td style="padding:.75rem .5rem;">{{ order.financial_status_label }}</td>
+            <td style="padding:.75rem .5rem;text-align:right;">{{ order.total_price | money }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% endif %}
+  </div>
+</section>
+{% schema %}
+{ "name": "Account Page",
+  "tag": "section",
+  "enabled_on": {
+    "templates": ["customers/account"]
+  }, "settings": [] }
+{% endschema %}

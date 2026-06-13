@@ -1,0 +1,17 @@
+{% if section.settings.show_bar and section.settings.text != blank %}
+<div class="announcement-bar" style="background:{{ section.settings.bg_color }};color:{{ section.settings.text_color }}">
+  <p class="announcement-bar__text">{{ section.settings.text }}</p>
+</div>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Announcement Bar",
+  "settings": [
+    { "type": "checkbox", "id": "show_bar", "label": "Show announcement bar", "default": true },
+    { "type": "text", "id": "text", "label": "Announcement text", "default": "🚚 Free Shipping on All Orders · Buy 2 Get 1 Free" },
+    { "type": "color", "id": "bg_color", "label": "Background colour", "default": "#7c3aed" },
+    { "type": "color", "id": "text_color", "label": "Text colour", "default": "#ffffff" }
+  ]
+}
+{% endschema %}

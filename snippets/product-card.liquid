@@ -1,0 +1,39 @@
+{% assign card_product = product %}
+<article class="product-card">
+  <a href="{{ card_product.url }}" class="product-card__link" aria-label="{{ card_product.title | escape }}">
+    <div class="product-card__image-wrap">
+      {% if card_product.featured_image %}
+        <img
+          src="{{ card_product.featured_image | image_url: width: 600 }}"
+          srcset="{{ card_product.featured_image | image_url: width: 400 }} 400w, {{ card_product.featured_image | image_url: width: 600 }} 600w, {{ card_product.featured_image | image_url: width: 800 }} 800w"
+          sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+          alt="{{ card_product.featured_image.alt | default: card_product.title | escape }}"
+          class="product-card__img"
+          loading="lazy"
+          decoding="async"
+          width="600"
+          height="600"
+        >
+      {% else %}
+        {{ 'product-1' | placeholder_svg_tag: 'product-card__img product-card__img--placeholder' }}
+      {% endif %}
+      {% if card_product.compare_at_price > card_product.price %}
+        <span class="product-card__badge">Sale</span>
+      {% endif %}
+    </div>
+    <div class="product-card__info">
+      <div class="product-card__stars">
+        {% for i in (1..5) %}
+          <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="#facc15" stroke="#facc15" stroke-width="1"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        {% endfor %}
+      </div>
+      <h3 class="product-card__title">{{ card_product.title }}</h3>
+      <div class="product-card__price">
+        {% if card_product.compare_at_price > card_product.price %}
+          <s class="price-compare">{{ card_product.compare_at_price | money }}</s>
+        {% endif %}
+        <span class="price-current">{{ card_product.price | money }}</span>
+      </div>
+    </div>
+  </a>
+</article>

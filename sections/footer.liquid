@@ -1,0 +1,67 @@
+<footer class="site-footer" role="contentinfo">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        {% if section.settings.footer_logo != blank %}
+          <img src="{{ section.settings.footer_logo | image_url: width: 200 }}" alt="{{ shop.name }}" width="120" height="40" loading="lazy" class="footer-logo">
+        {% else %}
+          <span class="footer-logo-text">{{ shop.name }}</span>
+        {% endif %}
+        <p class="footer-tagline">{{ section.settings.tagline }}</p>
+        <div class="footer-social">
+          {% if section.settings.instagram_url != blank %}
+            <a href="{{ section.settings.instagram_url }}" aria-label="Instagram" class="social-btn" target="_blank" rel="noopener noreferrer">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </a>
+          {% endif %}
+          {% if section.settings.tiktok_url != blank %}
+            <a href="{{ section.settings.tiktok_url }}" aria-label="TikTok" class="social-btn" target="_blank" rel="noopener noreferrer">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.75a4.85 4.85 0 0 1-1.01-.06z"/></svg>
+            </a>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-heading">Shop</h4>
+        <ul class="footer-links">
+          <li><a href="{{ routes.collections_url }}/all" class="footer-link">All Products</a></li>
+          <li><a href="{{ routes.collections_url }}/all" class="footer-link">Cloud Slippers</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-heading">Info</h4>
+        <ul class="footer-links">
+          {% if shop.policies.shipping_policy.body != blank %}
+            <li><a href="{{ shop.policies.shipping_policy.url }}" class="footer-link">Shipping &amp; Returns</a></li>
+          {% endif %}
+          <li><a href="mailto:{{ section.settings.contact_email }}" class="footer-link">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-copy">&copy; {{ 'now' | date: '%Y' }} {{ shop.name }}</p>
+      <div class="footer-policies">
+        {% if shop.policies.privacy_policy.body != blank %}<a href="{{ shop.policies.privacy_policy.url }}" class="footer-policy">Privacy Policy</a>{% endif %}
+        {% if shop.policies.terms_of_service.body != blank %}<a href="{{ shop.policies.terms_of_service.url }}" class="footer-policy">Terms of Service</a>{% endif %}
+        {% if shop.policies.refund_policy.body != blank %}<a href="{{ shop.policies.refund_policy.url }}" class="footer-policy">Refund Policy</a>{% endif %}
+        {% if shop.policies.shipping_policy.body != blank %}<a href="{{ shop.policies.shipping_policy.url }}" class="footer-policy">Shipping Policy</a>{% endif %}
+      </div>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    { "type": "image_picker", "id": "footer_logo", "label": "Footer logo" },
+    { "type": "textarea", "id": "tagline", "label": "Brand tagline", "default": "Comfort designed for expecting mothers. Because your feet deserve a break — especially now." },
+    { "type": "url", "id": "instagram_url", "label": "Instagram URL" },
+    { "type": "url", "id": "tiktok_url", "label": "TikTok URL" },
+    { "type": "text", "id": "contact_email", "label": "Contact email", "default": "hello@wearelovly.com" }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,278 @@
+{%- assign current_variant = product.selected_or_first_available_variant -%}
+{%- assign product_form_id = 'product-form-' | append: section.id -%}
+
+<section class="product-page" id="ProductPage" data-product-id="{{ product.id }}">
+  <div class="container">
+    <div class="product-grid">
+
+      <!-- Image Gallery -->
+      <div class="product-gallery">
+        <div class="product-gallery__main" id="GalleryMain">
+          {%- for image in product.images -%}
+            <div class="gallery-slide{% if forloop.first %} is-active{% endif %}" data-index="{{ forloop.index0 }}">
+              <img
+                src="{{ image | image_url: width: 900 }}"
+                srcset="{{ image | image_url: width: 600 }} 600w, {{ image | image_url: width: 900 }} 900w, {{ image | image_url: width: 1200 }} 1200w"
+                sizes="(min-width: 1024px) 50vw, 100vw"
+                alt="{{ image.alt | default: product.title | escape }}"
+                class="gallery-img"
+                {% if forloop.first %}loading="eager" fetchpriority="high"{% else %}loading="lazy"{% endif %}
+                decoding="async"
+                width="900"
+                height="900"
+              >
+            </div>
+          {%- else -%}
+            <div class="gallery-slide is-active">
+              {{ 'product-1' | placeholder_svg_tag: 'gallery-img gallery-img--placeholder' }}
+            </div>
+          {%- endfor -%}
+        </div>
+
+        {%- if product.images.size > 1 -%}
+          <div class="product-gallery__thumbs" id="GalleryThumbs">
+            {%- for image in product.images -%}
+              <button
+                class="gallery-thumb{% if forloop.first %} is-active{% endif %}"
+                data-index="{{ forloop.index0 }}"
+                type="button"
+                aria-label="View image {{ forloop.index }}"
+              >
+                <img
+                  src="{{ image | image_url: width: 160 }}"
+                  alt="{{ image.alt | default: product.title | escape }}"
+                  width="80"
+                  height="80"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </button>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+      </div>
+
+      <!-- Product Info -->
+      <div class="product-info" id="ProductInfo">
+
+        <!-- Breadcrumb -->
+        <nav class="product-breadcrumb" aria-label="Breadcrumb">
+          <a href="{{ routes.root_url }}">Home</a>
+          <span aria-hidden="true"> / </span>
+          {%- if product.collections.first -%}
+            <a href="{{ product.collections.first.url }}">{{ product.collections.first.title }}</a>
+            <span aria-hidden="true"> / </span>
+          {%- endif -%}
+          <span>{{ product.title }}</span>
+        </nav>
+
+        <!-- Title -->
+        <h1 class="product-title">{{ product.title }}</h1>
+
+        <!-- Stars -->
+        <div class="product-stars">
+          {%- for i in (1..5) -%}
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="#facc15" stroke="#facc15" stroke-width="1" aria-hidden="true">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+            </svg>
+          {%- endfor -%}
+          <span class="product-stars__text">4.9 ({{ section.settings.review_count }} reviews)</span>
+        </div>
+
+        <!-- Price -->
+        <div class="product-price-row" id="ProductPrice">
+          {%- if current_variant.compare_at_price > current_variant.price -%}
+            <span class="price-current price-current--sale">{{ current_variant.price | money }}</span>
+            <s class="price-compare">{{ current_variant.compare_at_price | money }}</s>
+            <span class="price-badge">
+              Save {{ current_variant.compare_at_price | minus: current_variant.price | money }}
+            </span>
+          {%- else -%}
+            <span class="price-current">{{ current_variant.price | money }}</span>
+          {%- endif -%}
+        </div>
+
+        <!-- Variant selectors -->
+        {%- unless product.has_only_default_variant -%}
+          <div class="variant-selectors" id="VariantSelectors">
+            {%- for option in product.options_with_values -%}
+              <div class="variant-group" data-option-index="{{ forloop.index0 }}">
+                <label class="variant-label">
+                  {{ option.name }}:
+                  <strong class="variant-selected-value" data-option-index="{{ forloop.index0 }}">{{ option.selected_value }}</strong>
+                </label>
+                <div class="variant-options">
+                  {%- for value in option.values -%}
+                    {%- assign is_available = false -%}
+                    {%- for variant in product.variants -%}
+                      {%- if variant.available -%}
+                        {%- case option.position -%}
+                          {%- when 1 -%}
+                            {%- if variant.option1 == value -%}
+                              {%- assign is_available = true -%}
+                            {%- endif -%}
+                          {%- when 2 -%}
+                            {%- if variant.option2 == value -%}
+                              {%- assign is_available = true -%}
+                            {%- endif -%}
+                          {%- when 3 -%}
+                            {%- if variant.option3 == value -%}
+                              {%- assign is_available = true -%}
+                            {%- endif -%}
+                        {%- endcase -%}
+                      {%- endif -%}
+                    {%- endfor -%}
+                    <button
+                      type="button"
+                      class="variant-btn{% if option.selected_value == value %} is-selected{% endif %}{% unless is_available %} is-unavailable{% endunless %}"
+                      data-option-index="{{ forloop.parentloop.index0 }}"
+                      data-value="{{ value | escape }}"
+                      {% unless is_available %}aria-disabled="true"{% endunless %}
+                    >{{ value }}</button>
+                  {%- endfor -%}
+                </div>
+              </div>
+            {%- endfor -%}
+          </div>
+        {%- endunless -%}
+
+        <!-- Quantity selector -->
+        <div class="qty-row">
+          <label class="variant-label">Quantity</label>
+          <div class="qty-stepper">
+            <button type="button" class="qty-btn" id="QtyDecrease" aria-label="Decrease quantity">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </button>
+            <input
+              type="number"
+              id="QuantityInput"
+              class="qty-input"
+              value="1"
+              min="1"
+              max="99"
+              aria-label="Quantity"
+            >
+            <button type="button" class="qty-btn" id="QtyIncrease" aria-label="Increase quantity">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Product Form (Shopify Native) -->
+        {%- form 'product', product, id: product_form_id, class: 'product-form', novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
+          <input type="hidden" name="id" value="{{ current_variant.id }}" id="ProductFormVariantId">
+          <input type="hidden" name="quantity" value="1" id="ProductFormQuantity">
+
+          <div class="product-ctas">
+            <button
+              type="submit"
+              name="add"
+              id="AddToCartBtn"
+              class="btn btn--primary btn--full"
+              {% unless current_variant.available %}disabled{% endunless %}
+            >
+              <span id="AddToCartText">
+                {%- if current_variant.available -%}
+                  Add to Bag
+                {%- else -%}
+                  Sold Out
+                {%- endif -%}
+              </span>
+            </button>
+
+            {{ form | payment_button }}
+          </div>
+        {%- endform -%}
+
+        <!-- Trust badges -->
+        <div class="product-trust">
+          <div class="trust-item">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+            {{ section.settings.trust_1 }}
+          </div>
+          <div class="trust-item">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            {{ section.settings.trust_2 }}
+          </div>
+          <div class="trust-item">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            {{ section.settings.trust_3 }}
+          </div>
+        </div>
+
+        <!-- Accordions -->
+        <div class="product-accordions">
+          {%- if product.description != blank -%}
+            <details class="accordion" open>
+              <summary class="accordion__trigger">Description</summary>
+              <div class="accordion__body">{{ product.description }}</div>
+            </details>
+          {%- endif -%}
+
+          {%- if section.settings.shipping_text != blank -%}
+            <details class="accordion">
+              <summary class="accordion__trigger">Shipping and Returns</summary>
+              <div class="accordion__body">{{ section.settings.shipping_text }}</div>
+            </details>
+          {%- endif -%}
+
+          {%- if section.settings.size_guide_text != blank -%}
+            <details class="accordion">
+              <summary class="accordion__trigger">Size Guide</summary>
+              <div class="accordion__body">{{ section.settings.size_guide_text }}</div>
+            </details>
+          {%- endif -%}
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<script type="application/json" id="ProductJSON">{{ product | json }}</script>
+
+{% schema %}
+{
+  "name": "Product Page",
+  "tag": "section",
+  "class": "section-product",
+  "settings": [
+    {
+      "type": "text",
+      "id": "review_count",
+      "label": "Review count",
+      "default": "247"
+    },
+    {
+      "type": "richtext",
+      "id": "shipping_text",
+      "label": "Shipping and Returns text",
+      "default": "<p>Free shipping on all UK orders. Easy 30-day returns.</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "size_guide_text",
+      "label": "Size guide content",
+      "default": "<p>Please refer to our size chart for the best fit.</p>"
+    },
+    {
+      "type": "text",
+      "id": "trust_1",
+      "label": "Trust badge 1",
+      "default": "Free UK Shipping"
+    },
+    {
+      "type": "text",
+      "id": "trust_2",
+      "label": "Trust badge 2",
+      "default": "30-Day Returns"
+    },
+    {
+      "type": "text",
+      "id": "trust_3",
+      "label": "Trust badge 3",
+      "default": "Fast Dispatch"
+    }
+  ]
+}
+{% endschema %}

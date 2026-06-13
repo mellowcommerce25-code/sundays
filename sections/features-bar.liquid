@@ -1,0 +1,54 @@
+<section class="features-bar">
+  <div class="container">
+    <div class="features-grid">
+      {% for i in (1..4) %}
+        {% assign title_key = 'feature_' | append: i | append: '_title' %}
+        {% assign desc_key  = 'feature_' | append: i | append: '_desc' %}
+        {% assign icon_key  = 'feature_' | append: i | append: '_icon' %}
+        {% if section.settings[title_key] != blank %}
+          <div class="feature-item">
+            <div class="feature-icon">
+              {% case section.settings[icon_key] %}
+                {% when 'cloud' %}
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
+                {% when 'shield' %}
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                {% when 'heart' %}
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                {% when 'truck' %}
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+                {% else %}
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              {% endcase %}
+            </div>
+            <div>
+              <p class="feature-title">{{ section.settings[title_key] }}</p>
+              <p class="feature-desc">{{ section.settings[desc_key] }}</p>
+            </div>
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Features Bar",
+  "settings": [
+    { "type": "select", "id": "feature_1_icon", "label": "Feature 1 icon", "options": [{"value":"cloud","label":"Cloud"},{"value":"shield","label":"Shield"},{"value":"heart","label":"Heart"},{"value":"truck","label":"Truck"},{"value":"check","label":"Check"}], "default": "cloud" },
+    { "type": "text", "id": "feature_1_title", "label": "Feature 1 title", "default": "CloudFoam™ Cushioning" },
+    { "type": "text", "id": "feature_1_desc", "label": "Feature 1 description", "default": "Dual-density EVA that never flattens" },
+    { "type": "select", "id": "feature_2_icon", "label": "Feature 2 icon", "options": [{"value":"cloud","label":"Cloud"},{"value":"shield","label":"Shield"},{"value":"heart","label":"Heart"},{"value":"truck","label":"Truck"},{"value":"check","label":"Check"}], "default": "shield" },
+    { "type": "text", "id": "feature_2_title", "label": "Feature 2 title", "default": "Pregnancy-Safe Materials" },
+    { "type": "text", "id": "feature_2_desc", "label": "Feature 2 description", "default": "Non-toxic, dermatologist tested" },
+    { "type": "select", "id": "feature_3_icon", "label": "Feature 3 icon", "options": [{"value":"cloud","label":"Cloud"},{"value":"shield","label":"Shield"},{"value":"heart","label":"Heart"},{"value":"truck","label":"Truck"},{"value":"check","label":"Check"}], "default": "heart" },
+    { "type": "text", "id": "feature_3_title", "label": "Feature 3 title", "default": "Swelling Support" },
+    { "type": "text", "id": "feature_3_desc", "label": "Feature 3 description", "default": "Wide-fit design for swollen feet" },
+    { "type": "select", "id": "feature_4_icon", "label": "Feature 4 icon", "options": [{"value":"cloud","label":"Cloud"},{"value":"shield","label":"Shield"},{"value":"heart","label":"Heart"},{"value":"truck","label":"Truck"},{"value":"check","label":"Check"}], "default": "truck" },
+    { "type": "text", "id": "feature_4_title", "label": "Feature 4 title", "default": "Free Shipping" },
+    { "type": "text", "id": "feature_4_desc", "label": "Feature 4 description", "default": "On all orders, always" }
+  ],
+  "presets": [{ "name": "Features Bar" }]
+}
+{% endschema %}

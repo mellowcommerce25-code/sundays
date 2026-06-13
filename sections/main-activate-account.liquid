@@ -1,0 +1,18 @@
+<section class="customer-page">
+  <div class="container" style="max-width:480px;margin:4rem auto;padding:0 1rem;">
+    <h1 class="page-title">Activate Account</h1>
+    {% form 'activate_customer_password' %}
+      {{ form.errors | default_errors }}
+      <div class="field"><label for="ActivatePassword">Password</label><input type="password" name="customer[password]" id="ActivatePassword" autocomplete="new-password" required></div>
+      <div class="field"><label for="ActivatePasswordConfirm">Confirm password</label><input type="password" name="customer[password_confirmation]" id="ActivatePasswordConfirm" autocomplete="new-password" required></div>
+      <button type="submit" class="btn btn--primary btn--full" style="margin-top:1rem;">Activate Account</button>
+    {% endform %}
+  </div>
+</section>
+{% schema %}
+{ "name": "Activate Account Page",
+  "tag": "section",
+  "enabled_on": {
+    "templates": ["customers/activate_account"]
+  }, "settings": [] }
+{% endschema %}

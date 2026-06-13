@@ -1,0 +1,33 @@
+<section class="search-page">
+  <div class="container" style="max-width:800px;margin:4rem auto;padding:0 1rem;">
+    <h1 class="page-title">Search</h1>
+    <form action="{{ routes.search_url }}" method="get" role="search" style="margin-bottom:2rem;">
+      <input type="hidden" name="type" value="product">
+      <div style="display:flex;gap:.5rem;">
+        <input type="search" name="q" value="{{ search.terms | escape }}" placeholder="Search products..." style="flex:1;padding:.75rem 1rem;border:1px solid #ede8f5;border-radius:9999px;font-size:1rem;" aria-label="Search">
+        <button type="submit" class="btn btn--primary">Search</button>
+      </div>
+    </form>
+    {% if search.performed %}
+      {% if search.results_count == 0 %}
+        <p>No results for "{{ search.terms }}".</p>
+      {% else %}
+        <p style="margin-bottom:1.5rem;color:#6b7280;">{{ search.results_count }} result{% if search.results_count != 1 %}s{% endif %} for "{{ search.terms }}"</p>
+        <div class="product-grid-list">
+          {% for item in search.results %}
+            {% if item.object_type == 'product' %}
+              {% render 'product-card', product: item %}
+            {% endif %}
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endif %}
+  </div>
+</section>
+{% schema %}
+{ "name": "Search Page",
+  "tag": "section",
+  "enabled_on": {
+    "templates": ["search"]
+  }, "settings": [] }
+{% endschema %}
